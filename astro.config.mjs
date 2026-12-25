@@ -9,6 +9,9 @@ export default defineConfig({
   // blog.krishg.com does not currently answer: set SITE_URL if you deploy a copy.
   site: process.env.SITE_URL ?? "https://blog.krishg.com",
 
+  // The old paginated URL for page 1.
+  redirects: { '/1': '/' },
+
   integrations: [sitemap()],
 
   image: {
