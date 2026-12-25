@@ -1,61 +1,39 @@
 ---
-import { getCollection, render } from "astro:content";
-import RootLayout from "~layouts/RootLayout.astro";
+import { render } from 'astro:content';
+import RootLayout from '~layouts/RootLayout.astro';
+import { formatDate, getPosts } from '~lib/blog';
 
 export async function getStaticPaths() {
-  const blogs = await getCollection("blog");
+  const posts = await getPosts();
 
-  return blogs.map((blog) => ({
-    params: { slug: blog.id },
-    props: { blog },
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
   }));
 }
 
-const { blog } = Astro.props;
-const { Content } = await render(blog);
+const { post } = Astro.props;
+const { title, description, cover, date, tags } = post.data;
+const { Content } = await render(post);
 ---
 
 <RootLayout
-  head={{
-    title: blog.data.title + " | Krish Gupta",
-    description: blog.data.description,
-    ogp: {
-      type: "article",
-      image: blog.data.cover,
-      article: {
-        publishedTime: blog.data.date.toDateString(),
-        modifiedTime: blog.data.date.toDateString(),
-        tags: blog.data.tags,
-      },
-    },
-  }}
+  head={{ title, description, image: cover, article: { published: date, tags } }}
 >
   <article
     class:list={[
-      "my-8",
-      "prose prose-lg dark:prose-invert",
-      "prose-headings:font-display prose-headings:font-bold",
-      "mx-auto",
-      "prose-a:underline prose-a:underline-offset-8",
+      'my-8',
+      'prose prose-lg dark:prose-invert',
+      'prose-headings:font-display prose-headings:font-bold prose-headings:text-balance',
+      'mx-auto',
+      'prose-a:underline prose-a:underline-offset-8 wrap-break-word',
     ]}
   >
-    <div class="mb-4 text-sm text-black/70 dark:text-white/70">
-      <span>
-        {
-          blog.data.date.toLocaleDateString("en-IN", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })
-        }
-        {
-          blog.data.tags.length > 0
-            ? ` • ${blog.data.tags.map((a) => `#${a}`).join(", ")}`
-            : ""
-        }
-      </span>
-    </div>
-    <h1>{blog.data.title}</h1>
+    <p class="not-prose mb-4 text-sm text-black/70 dark:text-white/70">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      {tags.length > 0 && ` • ${tags.map((tag) => `#${tag}`).join(', ')}`}
+    </p>
+    <h1>{title}</h1>
     <Content />
   </article>
 </RootLayout>

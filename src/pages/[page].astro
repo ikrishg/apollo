@@ -1,17 +1,14 @@
 ---
-import { getCollection } from "astro:content";
-import HomeLayout from "~layouts/HomeLayout.astro";
-import chunk from "lodash.chunk";
-import { config } from "~shared";
+import HomeLayout from '~layouts/HomeLayout.astro';
+import { getPages } from '~lib/blog';
 
+// Page 1 is served at `/`, so numbered routes start at 2.
 export async function getStaticPaths() {
-  const data = await getCollection("blog");
+  const pages = await getPages();
 
-  const chunks = chunk(data, config.blogs.chunks.size);
-
-  return chunks.map((_, index) => ({
-    params: { page: (index + 1).toString() },
-    props: { currentPage: index + 1 },
+  return pages.slice(1).map((_, index) => ({
+    params: { page: (index + 2).toString() },
+    props: { currentPage: index + 2 },
   }));
 }
 

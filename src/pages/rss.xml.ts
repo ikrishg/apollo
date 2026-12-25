@@ -1,28 +1,21 @@
-import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
-import { description, site, title } from '~shared';
+import type { APIContext } from 'astro';
+import { getPosts } from '~lib/blog';
+import { description, title } from '~shared';
 
-export async function GET() {
-  const blog = await getCollection('blog');
+export async function GET(context: APIContext) {
+  const posts = await getPosts();
 
   return rss({
     title,
     description,
-    site,
-    items: blog.map((post) => {
-      return {
-        title: post.data.title,
-        link: new URL(post.id, site).toString(),
-        description: post.data.description,
-        categories: post.data.tags,
-        content: post.rendered?.html,
-        pubDate: post.data.date,
-        author: 'm.krishggupta@icloud.com (Krish Gupta)',
-        source: {
-          title,
-          url: new URL('rss.xml', site).toString(),
-        },
-      };
-    }),
+    site: context.site!,
+    items: posts.map((post) => ({
+      title: post.data.title,
+      link: `/${post.id}/`,
+      description: post.data.description,
+      categories: post.data.tags,
+      pubDate: post.data.date,
+    })),
   });
 }
