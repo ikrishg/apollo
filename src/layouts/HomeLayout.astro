@@ -1,99 +1,74 @@
 ---
-import RootLayout from "./RootLayout.astro";
-import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
-import chunk from "lodash.chunk";
-import { config, site } from "~shared";
+import { Image } from 'astro:assets';
+import { formatDate, getPages } from '~lib/blog';
+import { config, title } from '~shared';
+import RootLayout from './RootLayout.astro';
 
 export interface Props {
   currentPage: number;
 }
 
-const data = await getCollection("blog");
-
-const chunks = chunk(data, config.blogs.chunks.size);
-
 const { currentPage } = Astro.props;
 
-const blogs = chunks[currentPage - 1]!;
+const pages = await getPages();
+const posts = pages[currentPage - 1] ?? [];
+const pageHref = (page: number) => (page === 1 ? '/' : `/${page}/`);
 ---
 
-<RootLayout>
-  <main class:list={["py-8 sm:py-4"]}>
+<RootLayout head={currentPage > 1 ? { title: `${title}, page ${currentPage}` } : {}}>
+  <div class="py-8 sm:py-4">
     <h1
-      class="text-6xl md:text-8xl font-display max-h-24 font-bold text-center lg:text-left"
+      class="text-6xl md:text-8xl font-display font-bold text-center lg:text-left"
     >
-      <span class="sr-only">Krish Gupta's</span>ARTICLES
+      <span class="sr-only">Krish Gupta's</span>
+      ARTICLES
     </h1>
-    <main
-      class:list={[
-        "mt-8 mb-16",
-        "flex flex-wrap",
-        "justify-center lg:justify-start items-stretch",
-      ]}
+    <ul
+      class="mt-8 mb-16 grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-black/10 dark:border-white/10"
     >
       {
-        blogs
-          .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-          .map((blog, index) => (
-            <article class="flex flex-col flex-grow border max-w-sm gap-2 p-4 border-black/10 dark:border-white/10">
-              <Image
-                src={blog.data.cover}
-                densities={[0.5, 1, 2]}
-                alt={blog.data.title}
-                width="350"
-                class="mb-2"
-                loading={index <= config.blogs.priority ? "eager" : "lazy"}
-                fetchpriority={index <= config.blogs.priority ? "high" : "low"}
-              />
+        posts.map((post, index) => (
+          <li class="group relative flex flex-col gap-2 p-4 border-r border-b border-black/10 dark:border-white/10">
+            <Image
+              src={post.data.cover}
+              alt=""
+              width={480}
+              class="mb-2 w-full aspect-[2/1] object-cover"
+              priority={index < config.blogs.priority}
+            />
+            <h2 class="text-2xl font-semibold mb-2 text-balance">
               <a
-                href={new URL(blog.id, site)}
-                class="hover:underline underline-offset-8 mb-2"
+                href={`/${post.id}/`}
+                class="group-hover:underline underline-offset-8 after:absolute after:inset-0"
               >
-                <h2 class="text-2xl font-semibold">{blog.data.title}</h2>
+                {post.data.title}
               </a>
-              <p class="text-sm text-black/70 dark:text-white/70">
-                {blog.data.date.toLocaleDateString("en-IN", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </p>
-              <p class="mt-2 text-sm max-w-prose flex-grow">
-                {blog.data.description}
-              </p>
-              <a
-                href={new URL(blog.id, site)}
-                class="mt-4 hover:underline underline-offset-8 mb-2"
-              >
-                Read More &rarr;
-              </a>
-            </article>
-          ))
+            </h2>
+            <time
+              datetime={post.data.date.toISOString()}
+              class="text-sm text-black/70 dark:text-white/70"
+            >
+              {formatDate(post.data.date)}
+            </time>
+            <p class="mt-2 text-sm">{post.data.description}</p>
+          </li>
+        ))
       }
-    </main>
+    </ul>
     {
-      chunks.length > 1 ? (
-        <footer class:list={["mx-auto mb-12", "lg:mx-0"]}>
-          <nav class="flex justify-center gap-4">
-            {chunks.map((_, index) => (
-              <a
-                href={new URL(index === 0 ? "/" : `/${index + 1}`, site)}
-                class:list={[
-                  "px-4 py-2",
-                  "border border-black/10 dark:border-white/10",
-                  "hover:bg-black/10 dark:hover:bg-white/10",
-                  currentPage === index + 1
-                    ? "bg-black/10 dark:bg-white/10 pointer-events-none"
-                    : "",
-                ]}
-              >
-                {index + 1}
-              </a>
-            ))}
-          </nav>
-        </footer>
-      ) : null
+      pages.length > 1 && (
+        <nav class="flex justify-center lg:justify-start gap-4 mb-12" aria-label="Pages">
+          {pages.map((_, index) => (
+            <a
+              href={pageHref(index + 1)}
+              aria-current={currentPage === index + 1 ? 'page' : undefined}
+              class="px-4 py-2 border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10 aria-[current=page]:bg-black/10 dark:aria-[current=page]:bg-white/10"
+            >
+              {index + 1}
+            </a>
+          ))}
+        </nav>
+      )
     }
-  </main>
+  </div>
 </RootLayout>

@@ -154,4 +154,4 @@ If you still want to learn more about Git and GitHub, here are some resources th
 
 - [GitHub Docs](https://docs.github.com/en)
 - [Git Documentation](https://git-scm.com/doc)
-- [Open Source 101 by Me](https://blog.krishg.com/open-source-101)
+- [Open Source 101 by Me](/open-source-101)

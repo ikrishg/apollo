@@ -1,19 +1,20 @@
 # Apollo
 
-Astro Blog built for Speed ⚡️
+A small static blog built with Astro: markdown posts, almost no JavaScript, an RSS feed and a sitemap.
 
-[![A screenshot of the Apollo Website](https://github.com/ikrishg/apollo/raw/main/.github/screenshot.png)](https://blog.krishg.com)
+> **Status: archived project.** This was the source of Krish Gupta's blog at `blog.krishg.com`, which does not currently answer. It is kept as a reference for an Astro content-collections blog and is no longer developed. Krish's current site is [krishg.com](https://krishg.com).
 
-## 👋 Introduction
+![A screenshot of the Apollo website](.github/screenshot.png)
 
 Apollo is a tiny blog built with Astro. The goal is to have a small tiny bundle size, near zero javascript, and an elegant design. The blogs are stored as markdown files in the repository itself.
+## Introduction
 
+Posts live in `src/content/blog` as markdown with frontmatter. Pages are fully static. Dark mode follows the system setting.
 
-## 📦 Tech Stack
+## Tech stack
 
 - [Astro](https://astro.build/) - Static site generator.
 - [Tailwind CSS](https://tailwindcss.com/) - CSS framework.
-- [Vercel](https://vercel.com/) - Hosting platform.
 - [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript.
 
 ### Astro
@@ -24,22 +25,19 @@ There are two types of SSG routes created:
 
 | Route        | Description                                                        |
 | ------------ | ------------------------------------------------------------------ |
-| `/[number]`  | Paginated list of articles (12 per page). `/` is the same as `/1`. |
+| `/[number]`  | Paginated list of articles (12 per page), from `/2`. Page 1 is `/`. |
 | `/[slug]`    | Individual article page.                                           |
 
 It uses [Astro's RSS integration](https://docs.astro.build/en/recipes/rss/) to generate an RSS feed for the blog.
 
-[Experimental API for fonts](https://docs.astro.build/en/reference/experimental-flags/fonts/) is used to load fonts from Google Fonts. It has `optimizedFallbacks` disabled, because it was switching fonts after load which was jarring.
+The [Fonts API](https://docs.astro.build/en/reference/configuration-reference/#fonts) is used to load fonts from Google Fonts. It has `optimizedFallbacks` disabled, because it was switching fonts after load which was jarring.
 
-![Homepage bundle size on Cloudflare Radar](https://github.com/user-attachments/assets/ee30e0c6-8f89-45d6-af94-2214b563bcfd)
 
-### Vercel
+### Hosting
 
-This website is hosted on Vercel. If you want to deploy it yourself, you can use this handy button:
+It builds to plain static files (`pnpm build` writes `dist/`), so any static host works. Set `SITE_URL` at build time so canonical URLs, the sitemap and the RSS feed use your domain.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fikrishg%2Fapollo&demo-title=Apollo&demo-description=Astro%20Blog%20built%20for%20Speed%20%E2%9A%A1%EF%B8%8F&demo-url=https%3A%2F%2Fblog.krishg.com&demo-image=https%3A%2F%2Fgithub.com%2Fikrishg%2Fapollo%2Fraw%2Fmain%2F.github%2Fscreenshot.png)
-
-## ✌️ Running Locally
+## Running locally
 
 1. Clone the repository:
 
@@ -58,14 +56,16 @@ This website is hosted on Vercel. If you want to deploy it yourself, you can use
     pnpm install
     ```
 
-4. Create a `.env` file in the root directory and add the required environment variables.
-
-5. Run the development server:
+4. Run the development server:
 
    ```bash
    pnpm dev
    ```
 
-## 📜 License
+   Needs Node 22.23.4 or newer. `pnpm check` type-checks and `pnpm build` builds.
+
+Requires Node 22.12 or newer. `pnpm check` type-checks, `pnpm build` builds.
+
+## License
 
 This source code for this project is licensed under the [MIT License](LICENSE). Feel free to use, modify, and distribute it as per the terms of the license. However, the blogs on the website/in the repository are my original work and are protected under copyright law. Please do not use or reproduce them without my permission.
