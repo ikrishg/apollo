@@ -6,6 +6,7 @@ A small static blog built with Astro: markdown posts, almost no JavaScript, an R
 
 ![A screenshot of the Apollo website](.github/screenshot.png)
 
+Apollo is a tiny blog built with Astro. The goal is to have a small tiny bundle size, near zero javascript, and an elegant design. The blogs are stored as markdown files in the repository itself.
 ## Introduction
 
 Posts live in `src/content/blog` as markdown with frontmatter. Pages are fully static. Dark mode follows the system setting.
