@@ -5,13 +5,16 @@ import { render } from 'astro:content';
 import { getPosts } from '~lib/blog';
 import { description, title } from '~shared';
 
-/** Feed readers need absolute URLs. Only attributes inside tags are touched. */
+/**
+ * Feed readers need absolute URLs. Only attributes inside tags are touched.
+ * `#` links stay as they are, so footnotes jump within the item.
+ */
 function absolutise(html: string, base: URL) {
   const abs = (url: string) => new URL(url, base).href;
 
   return html.replace(/<[a-z][^>]*>/gi, (tag) =>
     tag
-      .replace(/ (src|href)="([/#][^"]*)"/g, (_, name, url) => ` ${name}="${abs(url)}"`)
+      .replace(/ (src|href)="(\/[^"]*)"/g, (_, name, url) => ` ${name}="${abs(url)}"`)
       .replace(/ srcset="([^"]*)"/g, (_, set: string) =>
         ` srcset="${set.split(', ').map((part) => part.replace(/^\S+/, abs)).join(', ')}"`,
       ),
