@@ -1,27 +1,37 @@
 ---
 import '~styles/global.css';
-import Head, { type HeadProps } from '~components/Head.astro';
+import type { ComponentProps } from 'astro/types';
+import Head from '~components/Head.astro';
 import Header from '~components/Header.astro';
 
 export interface Props {
-  head?: Partial<HeadProps>;
+  head?: ComponentProps<typeof Head>;
 }
 
-const { head } = Astro.props;
+const { head = {} } = Astro.props;
 ---
 
 <!doctype html>
 <html
   lang="en"
   class:list={[
-    "bg-white text-black dark:bg-black dark:text-white",
-    "antialiased font-body",
-    "container mx-auto px-4",
+    'bg-white text-black dark:bg-black dark:text-white',
+    'antialiased font-body',
   ]}
 >
-  <Head {...head} />
-  <body>
+  <head>
+    <Head {...head} />
+  </head>
+  <body class="container mx-auto px-4">
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-black focus:text-white dark:focus:bg-white dark:focus:text-black focus:px-4 focus:py-2"
+    >
+      Skip to content
+    </a>
     <Header />
-    <slot />
+    <main id="content">
+      <slot />
+    </main>
   </body>
 </html>

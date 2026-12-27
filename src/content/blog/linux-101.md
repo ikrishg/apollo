@@ -15,7 +15,7 @@ Yes Microsoft, Windows and my existence in your ecosystem have run into a proble
 
 And also the fact that Windows restarts every time I have a deadline :/
 
-![Meme depicting forced nature of Windows Updates](~/assets/windows-10-update-meme.webp)
+![Meme depicting forced nature of Windows Updates](~assets/windows-10-update-meme.webp)
 
 Because Windows is also a product of Microsoft, it has:
 
@@ -32,7 +32,7 @@ Linux solved all of these in an instance.
 
 Linux is a kernel. A kernel is a program that manages hardware resources for the user. It connects the operating system to the hardware.
 
-![a diagram indicating kernel architecture, with kernel in its center ring, shell in its middle ring and application in its outer ring](~/assets/kernel-architecture.webp)
+![a diagram indicating kernel architecture, with kernel in its center ring, shell in its middle ring and application in its outer ring](~assets/kernel-architecture.webp)
 
 ### GNU
 
@@ -84,7 +84,7 @@ Torvalds and an expanding community of contributors collaborated to create the L
 
 Today, Linux and GNU are two of the world's most popular and significant open-source initiatives. The Linux kernel is at the heart of the Linux operating system, and the GNU tools and libraries work in tandem with it to create a complete operating system. Together, Linux and GNU have had a major influence on the world of technology, inspiring and enabling cooperation and creativity among programmers and users all over the world.
 
-![A GIF highlighting that it's Open Source](~/assets/spongebob-open-source.webp)
+![A GIF highlighting that it's Open Source](~assets/spongebob-open-source.webp)
 
 ### Linux Distributions and how they developed?
 

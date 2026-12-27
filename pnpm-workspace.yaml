@@ -1,5 +1,8 @@
-onlyBuiltDependencies:
-  - '@sentry/cli'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - sharp
+allowBuilds:
+  esbuild: true
+  sharp: true
+# Patched releases of transitive build dependencies.
+overrides:
+  esbuild@<0.28.1: ^0.28.1
+  postcss-selector-parser@<6.1.6: ^6.1.6
+  source-map-js@<1.2.2: ^1.2.2
