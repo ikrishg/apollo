@@ -62,9 +62,7 @@ It builds to plain static files (`pnpm build` writes `dist/`), so any static hos
    pnpm dev
    ```
 
-   Needs Node 22.23.4 or newer. `pnpm check` type-checks and `pnpm build` builds.
-
-Requires Node 22.12 or newer. `pnpm check` type-checks, `pnpm build` builds.
+Requires Node 22.23.4 or newer. `pnpm check` type-checks, `pnpm build` builds.
 
 ## License
 
